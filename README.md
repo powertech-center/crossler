@@ -2,6 +2,9 @@
 
 A cross-platform packaging tool — build installers for Windows, Linux, and macOS from a single config file.
 
+> [!WARNING]
+> Crossler is under active development. Much of the functionality described in this README is planned and is not yet implemented. This document describes the intended capabilities, not the current feature set.
+
 ## How it works
 
 Crossler reads a single config file and delegates package creation to the right backend for each target format. You run one tool, get packages for all platforms.
