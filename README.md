@@ -98,4 +98,4 @@ Crossler turns your config into instructions for the packaging and signing tools
 
 ## Config file
 
-Each project defines its packaging in a single config file (format TBD). The config supports layered settings — shared options apply to all targets, with platform- and architecture-specific overrides on top. Binaries and assets (icons, docs) are configured separately, since they typically live in different locations.
+A single TOML file describes your package metadata, files, and installation settings across platforms and formats. Define shared settings once, then add overrides for specific operating systems, architectures, and package formats. Each package uses the combined settings that apply to its target.
