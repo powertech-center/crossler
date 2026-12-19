@@ -5,6 +5,32 @@ A cross-platform packaging tool — build installers for Windows, Linux, and mac
 > [!WARNING]
 > Crossler is under active development. Much of the functionality described in this README is planned and is not yet implemented. This document describes the intended capabilities, not the current feature set.
 
+Run Crossler with your config file:
+
+```sh
+crossler <config> [key=value ...]
+```
+
+You can override config settings right in the command. For example, to use a different package version:
+
+```sh
+crossler crossler.toml version=1.2.0
+```
+
+## Installation
+
+A bootstrap script installs the latest version of Crossler and all its dependencies in one step.
+
+**Linux / macOS:**
+```sh
+curl -fsSL https://raw.githubusercontent.com/powertech-center/crossler/master/scripts/install.sh | sh
+```
+
+**Windows** (PowerShell):
+```powershell
+irm https://raw.githubusercontent.com/powertech-center/crossler/master/scripts/install.ps1 | iex
+```
+
 ## How it works
 
 Crossler reads a single config file and delegates package creation to the right backend for each target format. You run one tool, get packages for all platforms.
@@ -79,22 +105,6 @@ The **Linux binary** is the primary one — it can build and sign packages for a
 ## Config file
 
 Each project defines its packaging in a single config file (format TBD). The config supports layered settings — shared options apply to all targets, with platform- and architecture-specific overrides on top. Binaries and assets (icons, docs) are configured separately, since they typically live in different locations.
-
-## Installation
-
-A bootstrap script installs Crossler and all its dependencies in one step.
-
-**Linux / macOS:**
-```sh
-curl -fsSL https://raw.githubusercontent.com/powertech-center/crossler/master/scripts/install.sh | sh
-```
-
-**Windows** (PowerShell):
-```powershell
-irm https://raw.githubusercontent.com/powertech-center/crossler/master/scripts/install.ps1 | iex
-```
-
-Running the script again always upgrades Crossler to the latest release. External tools are reinstalled only if missing.
 
 ## Scope
 
