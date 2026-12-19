@@ -1,11 +1,11 @@
 # Crossler
 
-A cross-platform packaging tool — build installers for Windows, Linux, and macOS from a single config file.
+A cross-platform packaging tool — build installers for Windows, Linux, and macOS (x64/arm64) from a single config file. Crossler provides a consistent interface across many package formats, prioritizing simple configuration for common scenarios over the full flexibility of native tools.
 
 > [!WARNING]
 > Crossler is under active development. Much of the functionality described in this README is planned and is not yet implemented. This document describes the intended capabilities, not the current feature set.
 
-Run Crossler with your config file:
+Run with your config file:
 
 ```sh
 crossler <config> [key=value ...]
@@ -19,7 +19,7 @@ crossler crossler.toml version=1.2.0
 
 ## Installation
 
-On Linux, macOS, or Windows (x64/arm64), one bootstrap script installs the latest version of Crossler and all its dependencies.
+A bootstrap script installs the latest version of Crossler and all its dependencies in one step.
 
 **Linux / macOS:**
 ```sh
@@ -99,7 +99,3 @@ Crossler turns your config into instructions for the packaging and signing tools
 ## Config file
 
 Each project defines its packaging in a single config file (format TBD). The config supports layered settings — shared options apply to all targets, with platform- and architecture-specific overrides on top. Binaries and assets (icons, docs) are configured separately, since they typically live in different locations.
-
-## Scope
-
-Crossler is optimized for **CLI tools** (80% of use cases). GUI applications are supported but secondary. It's not meant to cover every packaging scenario — the goal is to standardize and simplify packaging for our own projects.
