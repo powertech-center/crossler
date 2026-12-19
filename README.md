@@ -19,7 +19,7 @@ crossler crossler.toml version=1.2.0
 
 ## Installation
 
-A bootstrap script installs the latest version of Crossler and all its dependencies in one step.
+On Linux, macOS, or Windows (x64/arm64), one bootstrap script installs the latest version of Crossler and all its dependencies.
 
 **Linux / macOS:**
 ```sh
@@ -33,9 +33,7 @@ irm https://raw.githubusercontent.com/powertech-center/crossler/master/scripts/i
 
 ## How it works
 
-Crossler turns your config into instructions for existing packaging tools and runs them for you.
-
-Crossler targets Linux, macOS, and Windows (x64/arm64). The table shows the planned package formats and signing tools for each platform you run Crossler on:
+Crossler turns your config into instructions for the packaging and signing tools below and runs them for you:
 
 <table>
   <thead>
