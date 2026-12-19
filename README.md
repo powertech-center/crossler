@@ -107,21 +107,21 @@ The groups below organize the options for reference; shared options live at the 
 Describe your product and how it appears in package metadata. Some formats require a company or maintainer contact.
 
 ```toml
-# product name; default: current directory name in Title Case, or "Unknown"
+# Product name; default: current directory name in Title Case, or "Unknown"
 name = "My App"
-# package/file identifier; default: lowercase name with special characters replaced by hyphens
+# Package/file identifier; default: lowercase name with special characters replaced by hyphens
 slug = "my-app"
-# product version (SemVer); default: "0.0.0"
+# Product version (SemVer); default: "0.0.0"
 version = "1.2.0"
-# short description; default: "{name} installation package v{version}"
+# Short description; default: "{name} installation package v{version}"
 description = "A useful application"
-# software vendor; default: ""; required for msi
+# Software vendor; default: ""; required for msi
 company = "Example Company"
-# maintainer contact; default: ""; required for deb and apk
+# Maintainer contact; default: ""; required for deb and apk
 maintainer = "Team <team@example.com>"
-# license identifier or file path relative to input; default: "Proprietary"
+# License identifier or file path relative to input; default: "Proprietary"
 license = "MIT"
-# project website; default: ""
+# Project website; default: ""
 homepage = "https://example.com"
 ```
 
@@ -132,12 +132,12 @@ For license text, an explicit file path takes precedence, followed by `LICENSE`,
 Choose the target systems, architectures, and package formats, then set the source and output paths. `os`, `arch`, and `formats` accept either a string or an array of strings.
 
 ```toml
-os = "linux"                                                                 # linux, macos, windows; default: host OS
-arch = ["x64", "arm64"]                                                      # x64, arm64; default: host architecture
-formats = ["deb", "rpm"]                                                     # output formats; default: "tar.gz"
-input = "./dist"                                                             # source directory; default: "{current-dir}"
-output = "{current-dir}/{config-name}/{slug}-{version}-{os}-{arch}.{format}" # output file; shown default
-temp = "{config-dir}/{config-name}.temp"                                     # working directory; shown default
+os = "linux"                                                                 # Linux, macos, windows; default: host OS
+arch = ["x64", "arm64"]                                                      # X64, arm64; default: host architecture
+formats = ["deb", "rpm"]                                                     # Output formats; default: "tar.gz"
+input = "./dist"                                                             # Source directory; default: "{current-dir}"
+output = "{current-dir}/{config-name}/{slug}-{version}-{os}-{arch}.{format}" # Output file; shown default
+temp = "{config-dir}/{config-name}.temp"                                     # Working directory; shown default
 ```
 
 Formats are `tar.gz` (all systems), `deb`, `rpm`, `apk`, `pkg.tar.zst`, `ipk` (Linux), `rb` (Linux/macOS), `msi` (Windows), and `pkg`, `dmg` (macOS). Build-host support is shown in the tool table above.
@@ -149,21 +149,21 @@ The `temp` directory is recreated on each run, removed after success, and preser
 Assign files to installation groups. Each entry maps a destination path within the group to a source path relative to `input`; the package format determines the group's installation location. Omitted groups add no files.
 
 ```toml
-bin = { "myapp" = "build/myapp" }               # user commands
-sbin = { "myapp-admin" = "build/admin" }        # administration commands
-lib = { "myapp.so" = "build/myapp.so" }         # libraries
-libexec = { "helper" = "build/helper" }         # internal executables
-include = { "myapp.h" = "src/myapp.h" }         # development headers
-share = { "man/man1/myapp.1" = "docs/myapp.1" } # shared data and documentation
-etc = { "config.toml" = "defaults.toml" }       # configuration files
-var = { "data/seed.db" = "seed.db" }            # variable application data
+bin = { "myapp" = "build/myapp" }               # User commands
+sbin = { "myapp-admin" = "build/admin" }        # Administration commands
+lib = { "myapp.so" = "build/myapp.so" }         # Libraries
+libexec = { "helper" = "build/helper" }         # Internal executables
+include = { "myapp.h" = "src/myapp.h" }         # Development headers
+share = { "man/man1/myapp.1" = "docs/myapp.1" } # Shared data and documentation
+etc = { "config.toml" = "defaults.toml" }       # Configuration files
+var = { "data/seed.db" = "seed.db" }            # Variable application data
 ```
 
 Use `true` for a source already located under its group directory, or for an entire group directory. These are alternatives to the explicit mappings above:
 
 ```toml
-share = { "man/man1/myapp.1" = true } # include input/share/man/man1/myapp.1
-bin = true                            # include the entire input/bin directory
+share = { "man/man1/myapp.1" = true } # Include input/share/man/man1/myapp.1
+bin = true                            # Include the entire input/bin directory
 ```
 
 For Linux packages, shared data goes under `/usr/share/{slug}`; `man/` entries go under `/usr/share/man`. Exact macOS command paths and the library directory mapping are still being finalized.
@@ -177,9 +177,9 @@ Signing is optional. Configure the following options in the appropriate Windows 
 Provide a PFX certificate for Authenticode signing. The timestamp service adds an RFC 3161 timestamp to the signature.
 
 ```toml
-certificate = "certs/windows.pfx"            # certificate file; default: unset (unsigned)
-password = ""                                # certificate password; default: ""
-timeserver = "http://timestamp.digicert.com" # timestamp service; shown default
+certificate = "certs/windows.pfx"            # Certificate file; default: unset (unsigned)
+password = ""                                # Certificate password; default: ""
+timeserver = "http://timestamp.digicert.com" # Timestamp service; shown default
 ```
 
 #### macOS
@@ -187,10 +187,10 @@ timeserver = "http://timestamp.digicert.com" # timestamp service; shown default
 Provide a P12 certificate for Apple code signing. Hardened Runtime is enabled when signing; notarization and entitlements are optional.
 
 ```toml
-certificate = "certs/macos.p12"     # certificate file; default: unset (unsigned)
-password = ""                       # certificate password; default: ""
+certificate = "certs/macos.p12"     # Certificate file; default: unset (unsigned)
+password = ""                       # Certificate password; default: ""
 notary = "certs/api-key.json"       # App Store Connect API key JSON file; default: unset (no notarization)
-entitlements = "entitlements.plist" # entitlements file; default: unset
+entitlements = "entitlements.plist" # Entitlements file; default: unset
 ```
 
 Alternatively, supply notarization credentials as an inline table:
@@ -204,7 +204,7 @@ notary = { id = "KEY_ID", issuer = "ISSUER_UUID", key = "certs/private.p8" }
 Define environment variables for the installed application. Values can reference installation groups; activation depends on the package format and shell, so variables are not automatically available in every environment.
 
 ```toml
-env = { MYAPP_CONFIG = "{etc}/config.toml" } # installed environment variables; default: {}
+env = { MYAPP_CONFIG = "{etc}/config.toml" } # Installed environment variables; default: {}
 ```
 
 Commands in `bin` are intended to be available through PATH for managed installations. Archives require manual setup; DMG delivery does not manage PATH. The exact shell integration and macOS uninstall behavior are still being finalized.
