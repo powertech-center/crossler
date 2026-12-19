@@ -4,7 +4,10 @@
         {
             "label": "build",
             "type": "shell",
-            "command": "go build -o bin/crossler ./cmd/crossler",
+            "command": "go build -o bin/crossler ./src",
+            "windows": {
+                "command": "go build -o bin/crossler.exe ./src"
+            },
             "group": {
                 "kind": "build",
                 "isDefault": true
@@ -16,7 +19,7 @@
         {
             "label": "run",
             "type": "shell",
-            "command": "go run ./cmd/crossler",
+            "command": "go run ./src",
             "problemMatcher": [
                 "$go"
             ]

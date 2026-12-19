@@ -11,9 +11,9 @@ GO_BUILD := CGO_ENABLED=0 go build -buildvcs=false -ldflags "$(LDFLAGS)"
 .PHONY: all clean test \
 	windows-x64 windows-arm64 \
 	linux-x64 linux-arm64 \
-	darwin-x64 darwin-arm64
+	macos-x64 macos-arm64
 
-all: linux-x64 linux-arm64 darwin-x64 darwin-arm64 windows-x64 windows-arm64
+all: linux-x64 linux-arm64 macos-x64 macos-arm64 windows-x64 windows-arm64
 	@echo "================================"
 	@echo "Build complete! Version: $(VERSION)"
 	@ls -lh $(DIST_DIR)/
@@ -35,31 +35,31 @@ $(DIST_DIR):
 
 linux-x64: $(DIST_DIR)
 	@echo "Building for Linux x64..."
-	@GOOS=linux GOARCH=amd64 $(GO_BUILD) -o $(DIST_DIR)/crossler-linux-x64 ./cmd/crossler
+	@GOOS=linux GOARCH=amd64 $(GO_BUILD) -o $(DIST_DIR)/crossler-linux-x64 ./src
 
 linux-arm64: $(DIST_DIR)
 	@echo "Building for Linux arm64..."
-	@GOOS=linux GOARCH=arm64 $(GO_BUILD) -o $(DIST_DIR)/crossler-linux-arm64 ./cmd/crossler
+	@GOOS=linux GOARCH=arm64 $(GO_BUILD) -o $(DIST_DIR)/crossler-linux-arm64 ./src
 
 # === macOS ===
 
-darwin-x64: $(DIST_DIR)
+macos-x64: $(DIST_DIR)
 	@echo "Building for macOS x64..."
-	@GOOS=darwin GOARCH=amd64 $(GO_BUILD) -o $(DIST_DIR)/crossler-darwin-x64 ./cmd/crossler
+	@GOOS=darwin GOARCH=amd64 $(GO_BUILD) -o $(DIST_DIR)/crossler-macos-x64 ./src
 
-darwin-arm64: $(DIST_DIR)
+macos-arm64: $(DIST_DIR)
 	@echo "Building for macOS arm64..."
-	@GOOS=darwin GOARCH=arm64 $(GO_BUILD) -o $(DIST_DIR)/crossler-darwin-arm64 ./cmd/crossler
+	@GOOS=darwin GOARCH=arm64 $(GO_BUILD) -o $(DIST_DIR)/crossler-macos-arm64 ./src
 
 # === Windows ===
 
 windows-x64: $(DIST_DIR)
 	@echo "Building for Windows x64..."
-	@GOOS=windows GOARCH=amd64 $(GO_BUILD) -o $(DIST_DIR)/crossler-windows-x64.exe ./cmd/crossler
+	@GOOS=windows GOARCH=amd64 $(GO_BUILD) -o $(DIST_DIR)/crossler-windows-x64.exe ./src
 
 windows-arm64: $(DIST_DIR)
 	@echo "Building for Windows arm64..."
-	@GOOS=windows GOARCH=arm64 $(GO_BUILD) -o $(DIST_DIR)/crossler-windows-arm64.exe ./cmd/crossler
+	@GOOS=windows GOARCH=arm64 $(GO_BUILD) -o $(DIST_DIR)/crossler-windows-arm64.exe ./src
 
 help:
 	@echo "Crossler Build System"
@@ -71,7 +71,7 @@ help:
 	@echo "  test           - Run tests"
 	@echo "  linux-x64      - Build for Linux x64"
 	@echo "  linux-arm64    - Build for Linux arm64"
-	@echo "  darwin-x64     - Build for macOS x64"
-	@echo "  darwin-arm64   - Build for macOS arm64"
+	@echo "  macos-x64      - Build for macOS x64"
+	@echo "  macos-arm64    - Build for macOS arm64"
 	@echo "  windows-x64    - Build for Windows x64"
 	@echo "  windows-arm64  - Build for Windows arm64"

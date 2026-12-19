@@ -175,7 +175,7 @@ install_crossler() {
     local os_name
     case "$OS_TYPE" in
         linux) os_name="linux" ;;
-        macos) os_name="darwin" ;;
+        macos) os_name="macos" ;;
     esac
     local url="https://github.com/powertech-center/crossler/releases/latest/download/crossler-${os_name}-${ARCH_CROSSLER}"
     if ! download_file "$url" "${TMPDIR_WORK}/crossler"; then

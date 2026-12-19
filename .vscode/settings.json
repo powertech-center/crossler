@@ -6,7 +6,6 @@
   "search.exclude": {
     "*claude-plugins-official/": true
   },
-  "go.useLanguageServer": true,
   "go.lintTool": "golangci-lint",
   "go.lintOnSave": "package",
   "go.formatTool": "goimports",
