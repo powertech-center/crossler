@@ -33,9 +33,9 @@ irm https://raw.githubusercontent.com/powertech-center/crossler/master/scripts/i
 
 ## How it works
 
-Crossler reads a single config file and delegates package creation to the right backend for each target format. You run one tool, get packages for all platforms.
+Crossler turns your config into instructions for existing packaging tools and runs them for you.
 
-Crossler ships as **6 binaries** (Linux, macOS, Windows × x64/arm64). Each binary covers a different set of formats:
+Crossler targets Linux, macOS, and Windows (x64/arm64). The table shows the planned package formats and signing tools for each platform you run Crossler on:
 
 <table>
   <thead>
@@ -97,10 +97,6 @@ Crossler ships as **6 binaries** (Linux, macOS, Windows × x64/arm64). Each bina
     </tr>
   </tbody>
 </table>
-
-The **Linux binary** is the primary one — it can build and sign packages for all platforms, including macOS signing via `rcodesign`. The **macOS binary** handles everything that requires native macOS tooling, including signing binaries before packaging into `tar.gz`, `.pkg`, or `.dmg`. The **Windows binary** covers MSI creation and signing via `signtool`.
-
-> **Note:** `nfpm` is a pure Go binary and works on all platforms — `.deb`, `.rpm`, and `.apk` packages can be built from Linux, macOS, or Windows. In practice, Linux is the typical host for building Linux packages.
 
 ## Config file
 
