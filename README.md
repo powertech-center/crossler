@@ -100,7 +100,7 @@ Crossler turns your config into instructions for the packaging and signing tools
 
 A single TOML file describes your package metadata, files, and installation settings across platforms and formats. Define shared settings once, then add overrides for specific operating systems, architectures, and package formats. Each package uses the combined settings that apply to its target.
 
-The groups below organize the options for reference; shared options live at the top level of the TOML file. Example values illustrate usage; comments identify defaults and requirements.
+Shared settings live at the top level of the TOML file, with sections reserved for target-specific overrides. The options below are grouped by purpose for readability. Most have defaults, so you only need to specify required values and settings you want to change.
 
 ### Project
 
