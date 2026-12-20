@@ -3,13 +3,13 @@ Proprietary Software License
 This software is licensed, not sold. All rights not expressly granted by this
 license are reserved by the copyright holder.
 
-If you lawfully obtained this software, you may install and use it. You may not
-redistribute, sublicense, sell, rent, or lease it without the copyright holder's
-written permission. You may not modify or reverse engineer it except where
-applicable law permits you to do so.
+If you lawfully obtained this software, you may install and use it. You may
+not redistribute, sublicense, sell, rent, or lease it without the copyright
+holder's written permission. You may not modify or reverse engineer it except
+where applicable law permits you to do so.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
 PURPOSE, AND NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE
-COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
-ARISING FROM THE SOFTWARE OR ITS USE.
+COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.

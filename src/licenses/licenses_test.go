@@ -31,6 +31,9 @@ func TestBundled(t *testing.T) {
 		{" mit ", "Permission is hereby granted"},
 		{"APACHE-2.0", "Apache License"},
 		{"bsd-3-clause", "Redistribution and use"},
+		{"MPL-2.0", "Mozilla Public License"},
+		{"GPL-2.0", "GNU GENERAL PUBLIC LICENSE"},
+		{"GPL-2.0-only", "GNU GENERAL PUBLIC LICENSE"},
 		{"GPL-3.0", "GNU GENERAL PUBLIC LICENSE"},
 		{"gpl-3.0-ONLY", "GNU GENERAL PUBLIC LICENSE"},
 		{"agpl-3.0", "GNU AFFERO GENERAL PUBLIC LICENSE"},
@@ -103,8 +106,31 @@ func TestGNUOrLater(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if text != "Downloaded or-later template" {
+	if text != "Downloaded or-later template\n" {
 		t.Errorf("or-later identifier used a different template: %q", text)
+	}
+}
+
+func TestDownloadFormatting(t *testing.T) {
+	source := "MIT License\n\n" + strings.Repeat("Permission is granted. ", 12)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/licenses.json" {
+			fmt.Fprint(w, `{"licenses":[{"licenseId":"MIT"}]}`)
+			return
+		}
+		fmt.Fprintf(w, `{"licenseId":"MIT","licenseText":%q}`, source)
+	}))
+	defer server.Close()
+	// The direct downloader must bypass the real bundled MIT template and apply
+	// the same formatter used by generation and the normal download fallback.
+	text, err := download(context.Background(), "MIT", server.Client(), server.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "MIT License\n\n" + strings.TrimSpace(strings.Repeat("Permission is granted. ", 3)) + "\n"
+	want += strings.Repeat(strings.TrimSpace(strings.Repeat("Permission is granted. ", 3))+"\n", 3)
+	if text != want {
+		t.Errorf("download did not reconstruct and wrap paragraphs:\ngot %q\nwant %q", text, want)
 	}
 }
 
@@ -190,12 +216,19 @@ func TestTextSPDX(t *testing.T) {
 	if os.Getenv("CROSSLER_TEST_NETWORK") != "1" {
 		t.Skip("set CROSSLER_TEST_NETWORK=1 to check the live SPDX source")
 	}
-	text, err := Text(context.Background(), "isc")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(text, "ISC License") || !strings.Contains(text, "Permission to use") {
-		t.Fatalf("unexpected live SPDX text: %q", text)
+	for _, tc := range []struct{ identifier, contains string }{
+		{"isc", "Permission to use"},
+		{"unlicense", "public domain"},
+	} {
+		t.Run(tc.identifier, func(t *testing.T) {
+			text, err := Text(context.Background(), tc.identifier)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(text, tc.contains) {
+				t.Fatalf("unexpected live SPDX text: %q", text)
+			}
+		})
 	}
 	if _, err := Text(context.Background(), "Crossler-Nonexistent-License"); err == nil {
 		t.Fatal("nonexistent SPDX license accepted")

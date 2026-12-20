@@ -1,5 +1,5 @@
 // Package licenses supplies bundled license templates and downloads other SPDX
-// license texts. It returns templates unchanged; product-specific notices and
+// license texts. Templates are formatted to 78 columns; product-specific notices and
 // user-supplied files are handled by the packaging configuration layer.
 package licenses
 
@@ -18,14 +18,15 @@ import (
 // #region Sources - Bundled templates and the SPDX catalog
 
 const (
-	spdxURL         = "https://raw.githubusercontent.com/spdx/license-list-data/main/json"
+	spdxRepository  = "https://raw.githubusercontent.com/spdx/license-list-data/"
+	spdxURL         = spdxRepository + "main/json"
 	maxResponseSize = 4 << 20
 )
 
-// Standard templates come from spdx/license-list-data at commit
-// 8ef412df51e71cd92dafdf837676973375627222 (json/details/<SPDX-ID>.json).
-// Proprietary is Crossler's own template. The GNU files use the -only entries.
+// Standard templates are regenerated from spdx/license-list-data by generate.go.
+// Proprietary is Crossler's own template. GNU short names use the -only entries.
 //
+//go:generate go run generate.go
 //go:embed *.txt
 var templates embed.FS
 
@@ -43,6 +44,10 @@ func bundledName(identifier string) string {
 		return "Apache-2.0"
 	case "bsd-3-clause":
 		return "BSD-3-Clause"
+	case "mpl-2.0":
+		return "MPL-2.0"
+	case "gpl-2.0", "gpl-2.0-only":
+		return "GPL-2.0"
 	case "gpl-3.0", "gpl-3.0-only":
 		return "GPL-3.0"
 	case "agpl-3.0", "agpl-3.0-only":
@@ -83,9 +88,9 @@ func readJSON(ctx context.Context, client *http.Client, address string, target a
 	return nil
 }
 
-// load checks embedded names before consulting SPDX. The catalog supplies the
+// download retrieves and formats SPDX text. The catalog supplies the
 // canonical spelling, so mixed-case input also works for downloaded licenses.
-func load(ctx context.Context, identifier string, client *http.Client, sourceURL string) (string, error) {
+func download(ctx context.Context, identifier string, client *http.Client, sourceURL string) (string, error) {
 	identifier = strings.TrimSpace(identifier)
 	if identifier == "" {
 		return "", fmt.Errorf("license identifier is empty")
@@ -93,14 +98,6 @@ func load(ctx context.Context, identifier string, client *http.Client, sourceURL
 	if err := ctx.Err(); err != nil {
 		return "", err
 	}
-	if name := bundledName(identifier); name != "" {
-		data, err := templates.ReadFile(name + ".txt")
-		if err != nil {
-			return "", fmt.Errorf("read bundled license %q: %w", identifier, err)
-		}
-		return string(data), nil
-	}
-
 	var catalog struct {
 		Licenses []struct {
 			ID string `json:"licenseId"`
@@ -124,16 +121,44 @@ func load(ctx context.Context, identifier string, client *http.Client, sourceURL
 		if license.ID != entry.ID || strings.TrimSpace(license.Text) == "" {
 			return "", fmt.Errorf("invalid SPDX text for license %q", identifier)
 		}
-		return license.Text, nil
+		return Format(license.Text), nil
 	}
-	return "", fmt.Errorf("license %q not found in bundled templates or SPDX", identifier)
+	return "", fmt.Errorf("license %q not found in SPDX", identifier)
 }
 
 // #endregion Downloads
 
-// Text returns an unchanged license template by case-insensitive identifier.
-// Proprietary, MIT, Apache-2.0, BSD-3-Clause, GPL-3.0, and AGPL-3.0 are bundled;
-// the explicit GNU -only names are aliases for the bundled GNU texts.
+// load checks embedded names before consulting the external source.
+func load(ctx context.Context, identifier string, client *http.Client, sourceURL string) (string, error) {
+	identifier = strings.TrimSpace(identifier)
+	if err := ctx.Err(); err != nil {
+		return "", err
+	}
+	if name := bundledName(identifier); name != "" {
+		data, err := templates.ReadFile(name + ".txt")
+		if err != nil {
+			return "", fmt.Errorf("read bundled license %q: %w", identifier, err)
+		}
+		return string(data), nil
+	}
+	return download(ctx, identifier, client, sourceURL)
+}
+
+// Download fetches a license directly from an SPDX Git revision and formats it
+// with Format, bypassing bundled templates. A commit SHA makes regeneration
+// reproducible; an empty revision uses the current main branch.
+// It has the same identifier, cancellation, and network error behavior as Text.
+func Download(ctx context.Context, identifier, revision string) (string, error) {
+	if revision == "" {
+		revision = "main"
+	}
+	sourceURL := spdxRepository + url.PathEscape(revision) + "/json"
+	return download(ctx, identifier, downloadClient, sourceURL)
+}
+
+// Text returns a formatted license template by case-insensitive identifier.
+// Proprietary and seven common licenses are bundled; explicit GNU -only names
+// are aliases for the corresponding bundled GNU texts.
 // Other identifiers are downloaded from SPDX with a 20-second request timeout.
 // Unknown identifiers, unavailable downloads, and canceled contexts return errors.
 // This function accepts individual identifiers, not paths or SPDX expressions.
