@@ -102,9 +102,9 @@ A TOML file describes how your product is packaged across operating systems, arc
 
 Shared settings live at the top level of the TOML file, with sections reserved for target-specific overrides. The options below are grouped by purpose for readability. Most have defaults, so you only need to specify required values and settings you want to change.
 
-### Project
+### Product
 
-Describe your product and how it appears in package metadata. Some formats require a company or maintainer contact.
+These settings identify your product in package metadata and installer interfaces, providing its name, version, description, and publisher details.
 
 ```toml
 # Product name; default: current directory name in Title Case, or "Unknown"
@@ -125,7 +125,7 @@ license = "MIT"
 homepage = "https://example.com"
 ```
 
-For license text, an explicit file path takes precedence, followed by `LICENSE`, `LICENSE.txt`, or `LICENSE.md` under `input`. Generating license text when no file is available is still being designed.
+Provide your own license file to control the exact terms, or use a standard license identifier such as `MIT`, `Apache-2.0`, `GPL-3.0`, `AGPL-3.0`, or `BSD-3-Clause`. Crossler also provides a `Proprietary` template. Standard license identifiers are listed in the [SPDX License List](https://spdx.org/licenses/).
 
 ### Build
 
