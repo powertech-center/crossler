@@ -137,14 +137,16 @@ arch = ["x64", "arm64"]            # Architectures; default: host architecture
 formats = ["deb", "rpm"]           # Output formats; default: "tar.gz"
 input = "./dist"                   # Source directory; default: "{current-dir}"
 # Output file; shown default
-output = "{current-dir}/{config-name}/{slug}-{version}-{os}-{arch}.{format}"
-# Working directory; shown default
-temp = "{config-dir}/{config-name}.temp"
+output = "./output/{slug}-{version}-{os}-{arch}.{format}"
+# Packaging workspace; removed on success, kept on failure
+temporary = "./crossler"
 ```
 
 Formats are `tar.gz` (all systems), `deb`, `rpm`, `apk`, `pkg.tar.zst`, `ipk` (Linux), `rb` (Linux/macOS), `msi` (Windows), and `pkg`, `dmg` (macOS). Build-host support is shown in the tool table above.
 
-The `temp` directory is recreated on each run, removed after success, and preserved on failure for diagnostics. Use a dedicated directory: existing contents are deleted.
+Relative `output` paths are resolved from the working directory.
+
+Before each packaging operation, `temporary` is created or cleared; failure to prepare it is fatal. It is removed on success and kept on fatal failure for diagnostics. Use a dedicated directory: existing contents are deleted.
 
 ### Files
 
@@ -219,7 +221,7 @@ String options support `{name}` placeholders for project and target values. For 
 output = "{current-dir}/packages/{slug}-{version}-{os}-{arch}.{format}"
 ```
 
-Available placeholders are `{current-dir}` (working directory), `{config-dir}` (config directory), `{config-name}` (config filename without its extension), `{slug}`, `{version}`, `{os}`, `{arch}`, and `{format}`. `{name}` refers to the product name, as in the default description. `{tmp}` refers to the system temporary directory and is available only in `temp`.
+Available placeholders are `{current-dir}` (working directory), `{config-dir}` (config directory), `{config-name}` (config filename without its extension), `{slug}`, `{version}`, `{os}`, `{arch}`, and `{format}`. `{name}` refers to the product name, as in the default description. `{tmp}` refers to the system temporary directory and is available only in `temporary`.
 
 Within `env`, `{bin}`, `{sbin}`, `{lib}`, `{libexec}`, `{include}`, `{share}`, `{etc}`, and `{var}` refer to the corresponding installation directories.
 
