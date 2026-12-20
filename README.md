@@ -127,17 +127,19 @@ homepage = "https://example.com"
 
 Provide your own license file to control the exact terms, or use a standard license identifier such as `MIT`, `Apache-2.0`, `GPL-3.0`, `AGPL-3.0`, or `BSD-3-Clause`. Crossler also provides a `Proprietary` template. Standard license identifiers are listed in the [SPDX License List](https://spdx.org/licenses/).
 
-### Build
+### Targets
 
 Choose the target systems, architectures, and package formats, then set the source and output paths. `os`, `arch`, and `formats` accept either a string or an array of strings.
 
 ```toml
-os = "linux"                                                                 # Linux, macos, windows; default: host OS
-arch = ["x64", "arm64"]                                                      # X64, arm64; default: host architecture
-formats = ["deb", "rpm"]                                                     # Output formats; default: "tar.gz"
-input = "./dist"                                                             # Source directory; default: "{current-dir}"
-output = "{current-dir}/{config-name}/{slug}-{version}-{os}-{arch}.{format}" # Output file; shown default
-temp = "{config-dir}/{config-name}.temp"                                     # Working directory; shown default
+os = ["linux", "macos", "windows"] # Operating systems; default: host OS
+arch = ["x64", "arm64"]            # Architectures; default: host architecture
+formats = ["deb", "rpm"]           # Output formats; default: "tar.gz"
+input = "./dist"                   # Source directory; default: "{current-dir}"
+# Output file; shown default
+output = "{current-dir}/{config-name}/{slug}-{version}-{os}-{arch}.{format}"
+# Working directory; shown default
+temp = "{config-dir}/{config-name}.temp"
 ```
 
 Formats are `tar.gz` (all systems), `deb`, `rpm`, `apk`, `pkg.tar.zst`, `ipk` (Linux), `rb` (Linux/macOS), `msi` (Windows), and `pkg`, `dmg` (macOS). Build-host support is shown in the tool table above.
