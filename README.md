@@ -1,6 +1,6 @@
 # Crossler
 
-A cross-platform packaging tool — build installers for Windows, Linux, and macOS (x64/arm64) from a single config file. Crossler provides a consistent interface across many package formats, prioritizing simple configuration for common scenarios over the full flexibility of native tools.
+A cross-platform packaging tool — build installers for Windows, Linux, and macOS (x64/arm64) from a shared packaging configuration. Crossler provides a consistent interface across many package formats, prioritizing simple configuration for common scenarios over the full flexibility of native tools.
 
 > [!WARNING]
 > Crossler is under active development. Much of the functionality described in this README is planned and is not yet implemented. This document describes the intended capabilities, not the current feature set.
@@ -14,7 +14,7 @@ crossler <config> [key=value ...]
 You can override config settings right in the command. For example, to use a different package version:
 
 ```sh
-crossler crossler.toml version=1.2.0
+crossler packaging.toml version=1.2.0
 ```
 
 ## Installation
@@ -98,7 +98,7 @@ Crossler turns your config into instructions for the packaging and signing tools
 
 ## Config file
 
-A single TOML file describes your package metadata, files, and installation settings across platforms and formats. Define shared settings once, then add overrides for specific operating systems, architectures, and package formats. Each package uses the combined settings that apply to its target.
+A TOML file describes how your product is packaged across operating systems, architectures, and package formats, including package metadata, files, and installation settings.
 
 Shared settings live at the top level of the TOML file, with sections reserved for target-specific overrides. The options below are grouped by purpose for readability. Most have defaults, so you only need to specify required values and settings you want to change.
 
