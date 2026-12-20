@@ -38,10 +38,10 @@ Crossler turns your config into instructions for the packaging and signing tools
 <table>
   <thead>
     <tr>
-      <th width="25%">Format / capability</th>
-      <th width="23%">Linux</th>
-      <th width="29%">macOS</th>
-      <th width="23%">Windows</th>
+      <th width="24%">Format / capability</th>
+      <th width="24%">Linux</th>
+      <th width="28%">macOS</th>
+      <th width="24%">Windows</th>
     </tr>
   </thead>
   <tbody>
